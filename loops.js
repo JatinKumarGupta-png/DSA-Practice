@@ -37,3 +37,63 @@ function sumUpToNTerms() {
 }
 
 console.log(sumUpToNTerms());
+
+
+//factorial  of a number
+
+function calculateFactorial() {
+    let factorial = 1;
+    const n = Number(prompt("Enter a number: "))
+    
+    for (let i = 1; i <= n; i++){
+        factorial = factorial * i;
+    }
+    return factorial;
+}
+
+console.log(calculateFactorial());
+
+// print all factors of a number
+
+function calculateAllFactors() {
+    const n = Number(prompt("Enter a number : "))
+   
+    for (let i= 1;i<=n; i++ ){
+        if (n%i === 0) {
+            process.stdout.write(i + " ");
+        }
+    
+   }
+   
+}
+calculateAllFactors()
+
+// sum of even and odd Numbers in a Range
+
+function sumOfEvenOddNumbersRange() {
+    const n = Number(prompt("Enter a number: "));
+    let evenSum = 0;
+    let oddSum = 0;
+
+    for (let i = 1; i<= n; i++) {
+        if (i%2 === 0) evenSum += i;
+        else oddSum += i;
+    }
+    return [evenSum, oddSum]
+}
+
+sumOfEvenOddNumbersRange();
+
+
+//check if a number is prime
+
+function checkPrimeOrNot(){
+    const n = Number(prompt("Enter a numbers: "))
+
+    for (let i=0; i<=n; i++){
+        if(n % i === 0) return "Prime";
+        else return "Not Prime";
+    }
+}
+
+console.log(checkPrimeOrNot());
