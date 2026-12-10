@@ -81,3 +81,49 @@ function checkPrimeFactors() {
 }
 
 console.log(checkPrimeFactors());
+
+
+// check neon number
+
+function checkNeonNumber(){
+  let n = Number(prompt("Enter a neon number: "))
+  let  square = n * n;
+  let sum = 0;
+  do{
+   let digit = square % 10
+   sum += digit;
+   square = Math.floor(square / 10)
+
+  }while(square > 0)
+   if (sum === n ) return "Neon NUmber"
+   else return "Not Neon Number"
+
+
+}
+console.log(checkNeonNumber())
+
+
+//check armstrong number
+
+function checkArmstrongNumber(){
+  let n = Number(prompt("Enter an Armstrong Number: "))
+  let original = n;
+  let count =0, copy=n , sum =0;
+
+  while (n>0){
+    count++;
+    n = Math.floor(n/10);
+  }
+
+  do{
+    let digit = copy % 10;
+    sum += Math.pow(digit,count);
+    copy = Math.floor(copy / 10)
+
+  }while(copy > 0)
+      if (sum === original) return "Armstrong NUmber"
+      else return "Not Armstrong number"
+
+}
+
+console.log(checkArmstrongNumber())
