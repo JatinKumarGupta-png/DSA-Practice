@@ -78,6 +78,18 @@ function maxElementFind(){
     console.log(max)
 }
 maxElementFind()
+//find the greatest element and its index ka matlab kya hai
+function maxandIndexfind(){
+    let max = arr[0]
+    let index =0;
+    for (let i=0; i<arr.length;i++){
+        if(arr[i] > max){
+            sum += arr[i]
+            index = i;
+        }
+    }return [max , index]
+}
+maxandIndexfind()
 
 //second max element from array
 
@@ -165,3 +177,18 @@ for(let j=1;j<=k;j++){
     
 }
 console.log(arr)
+
+
+//calculate sum and mean of array elements
+
+function sumandMeancalculate(){
+    let arr = [12, 23,24,25,13]
+    let n = arr;
+    sum = 0;
+    for (let i=0; i<arr.length; i++){
+        sum += arr[i]
+    }
+    let mean = sum /n;
+    return [sum , mean.toFixed(1)]
+}
+sumandMeancalculate();
