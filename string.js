@@ -1,0 +1,162 @@
+const prompt = require("prompt-sync")();
+
+
+// ek ek char reverse order me print
+
+function charReverseoneByOne() {
+  let s = "karnatka";
+
+  for (let i = s.length - 1; i >= 0; i--) {
+    console.log(s.charAt(i)); // s[i] likh sakte haii
+  }
+}
+charReverseoneByOne()
+
+
+// ab char reverse oneline
+function charReverseOneline(){
+    let s = "bhopal"
+    let rev = "";
+    for (let i=s.length-1;i>=0;i--){
+        rev = rev + s.charAt(i)
+    }
+    console.log(rev)
+
+}
+charReverseOneline()
+
+//palindrome string check two types
+
+function palindromeFirst(){
+    let s = "naman";
+    let rev = "";
+    for (let i=s.length; i>=0;i--){
+        rev = rev + s.charAt(i)
+    }
+    console.log(rev === s)
+}
+palindromeFirst()
+
+function pallindromecheckToPointer(){
+    let s = prompt("Enter an string: ")
+
+    let i=0, j= s.length-1;
+    let isPallindrom = true;
+
+    while(i<j){
+        if(s.charAt(i) !== s.charAt(j)){
+            isPallindrom = false;
+            break
+        }
+        i++;
+        j--;
+    }
+    console.log(isPallindrom?"Palindrome":"Not Pallindrome")
+}
+pallindromecheckToPointer()
+
+
+//toggle Each alphabet of string---->Upercase char convet lowercasechar and lowercase char convert uppercasechar
+
+function toggleAlphabetcheck(){
+    let s= prompt("Enter a string: ");
+    let ans = "";
+
+    for (let i=0; i<s.length;i++){
+        let ascii = s.charCodeAt(i);
+        if(ascii >= 65 && ascii <= 90){
+            ans += String.fromCharCode(ascii +32)
+        }else{
+            ans += String.fromCharCode(ascii - 32)
+        }
+    }
+    console.log(ans)
+}
+toggleAlphabetcheck()
+
+//chack prefix in words count
+
+function checkPrefix(){
+    let words = ["pat","attention","attendence","attend","practice"]
+    let pref = "at";
+    let count = 0;
+
+    for (let i=0;i<words.length;i++){
+        if(words[i].startsWith(pref)) count++;
+    }
+    console.log(count)
+}
+checkPrefix()
+
+//capitalize first and last characters
+
+function capitalizeFirstAndLastChar(){
+    let s = "kya halam chalam bhaio.."
+    let arr = s.split(" ")
+    let ans="";
+
+    for(let i=0; i<arr.length;i++){
+        let word = arr[i]
+        let first = word.charAt(0).toUpperCase();
+        let mid = word.substring(1, word.length-1)
+        let last = word.charAt(word.length-1).toUpperCase()
+
+        ans += (first + mid + last)+" ";
+    }
+    console.log(ans)
+}
+capitalizeFirstAndLastChar()
+
+// accept a string and print the frequiency of each character present in the string
+
+//bitmap through
+
+function frequencyString(){
+    let s = "malayalam"
+    let arr = new Array(128).fill(0)
+
+    for (let i=0; i<s.length;i++){
+        let ascii = s.charCodeAt(i);
+        arr[ascii] = arr[ascii] +1
+
+    }
+    for (let i=0;i<arr.length;i++){
+        if(arr[i]>0) return String.fromCharCode(i) +"--->"+ arr[i]
+    }
+}
+console.log(frequencyString());
+
+// only lowercse ya upeercase
+function frequencyString(){
+    let s = "malayalam"
+    let arr = new Array(128).fill(0)
+
+    for (let i=0; i<s.length;i++){
+        let ascii = s.charCodeAt(i);
+        arr[ascii -97] = arr[ascii-97] +1
+
+    }
+    for (let i=0;i<arr.length;i++){
+        if(arr[i]>0) return String.fromCharCode(i + 97) +"--->"+ arr[i]
+    }
+}
+console.log(frequencyString());
+
+//sort the words of the sentence
+//bobble sort
+function wordOfSentenceSortByBubble(){
+    let s = " kya ho rha hai , is samay per kya kar rahe ho tum sab"
+    let  n = arr.length
+
+    for (let i= 0; i<n-1;i++){
+        for ( let j=0;j<n-1-i;j++){
+            if ( arr[j] < arr[j+1]){
+                let temp = arr[j]
+                arr[j] = arr[j+1]
+                arr[j+1] = temp
+            }
+        }
+    }
+    console.log(arr.join(" "))
+}
+wordOfSentenceSortByBubble()
