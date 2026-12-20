@@ -64,10 +64,12 @@ function toggleAlphabetcheck(){
 
     for (let i=0; i<s.length;i++){
         let ascii = s.charCodeAt(i);
-        if(ascii >= 65 && ascii <= 90){
-            ans += String.fromCharCode(ascii +32)
-        }else{
-            ans += String.fromCharCode(ascii - 32)
+       if( ascii >= 65 && ascii <= 90){
+            ans += String.fromCharCode(ascii + 32)
+        }else if(ascii >= 97 && ascii <=122){
+            ans += String.fromCharCode(ascii -32)
+        }else {
+            ans += str.charAt(i)
         }
     }
     console.log(ans)
@@ -106,6 +108,29 @@ function capitalizeFirstAndLastChar(){
     console.log(ans)
 }
 capitalizeFirstAndLastChar()
+
+function capitalizeEnds(str) {
+    let str = "kam Dham bhai bhai "
+    let arr = str.split(" ");
+    let ans =[];
+
+    for(let i=0;i<arr.length; i++){
+        let word = arr[i];
+
+        if (word.length === 1) {
+                ans.push(word.toUpperCase());
+            continue;
+        }
+        let first = word.charAt(0).toUpperCase()
+        let mid = word.substring(1,word.length-1)
+        let last = word.charAt(word.length -1).toUpperCase()
+
+        ans.push(first + mid + last)+" ";
+    }
+    return ans.join(" ");
+
+}
+console.log(capitalizeEnds())
 
 // accept a string and print the frequiency of each character present in the string
 
