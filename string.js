@@ -146,15 +146,15 @@ function frequencyString(){
 
     }
     for (let i=0;i<arr.length;i++){
-        if(arr[i]>0) return String.fromCharCode(i) +"--->"+ arr[i]
+        if(arr[i]>0 && i !== 32)  console.log(String.fromCharCode(i) +"--->"+ arr[i])
     }
 }
-console.log(frequencyString());
+frequencyString()
 
 // only lowercse ya upeercase
 function frequencyString(){
     let s = "malayalam"
-    let arr = new Array(128).fill(0)
+    let arr = new Array(26).fill(0)
 
     for (let i=0; i<s.length;i++){
         let ascii = s.charCodeAt(i);
@@ -162,10 +162,11 @@ function frequencyString(){
 
     }
     for (let i=0;i<arr.length;i++){
-        if(arr[i]>0) return String.fromCharCode(i + 97) +"--->"+ arr[i]
+        //&& i !== 32
+         if(arr[i]>0 ) console.log( String.fromCharCode(i + 97) +"--->"+ arr[i])
     }
 }
-console.log(frequencyString());
+frequencyString()
 
 //sort the words of the sentence
 //bobble sort
@@ -185,3 +186,38 @@ function wordOfSentenceSortByBubble(){
     console.log(arr.join(" "))
 }
 wordOfSentenceSortByBubble()
+
+
+//check if Two strings are anagram
+function isAnagram(){
+    let s1 = prompt("Enter an string: ")
+    let s2 = prompt("Enter an string: ")
+    if (s1.length !== s2.length) return false
+    const arr = new Array(26).fill(0)
+
+    for (let i = 0; i < s1.length; i++) {
+        arr[s1.charCodeAt(i) - 97]++;
+        arr[s2.charCodeAt(i) - 97]--;
+    }
+    for (let i =0; i< arr.length; i++){
+        if (arr[i] !== 0) return false
+    }
+    return true;
+}
+
+// optimize anagram code
+
+function isAnagram() {
+    if (s1.length !== s2.length) return false;
+
+    const freq = new Array(26).fill(0);
+
+    for (let i = 0; i < s1.length; i++) {
+        freq[s1.charCodeAt(i) - 97]++;
+        freq[s2.charCodeAt(i) - 97]--;
+    }
+
+    return freq.every(count => count === 0);
+}
+
+console.log(isAnagram())
