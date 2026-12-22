@@ -186,7 +186,20 @@ function wordOfSentenceSortByBubble(){
     console.log(arr.join(" "))
 }
 wordOfSentenceSortByBubble()
+//2 method(alphabetical order mein sort) sentences sorts
+function sortSentences(){
+    let s = [
+    "I love programming",
+    "JavaScript is easy to learn",
+    "Practice makes a man perfect",
+    "Coding is fun",
+    "I am learning data structures and algorithms"
+];
 
+return s.map(
+    sentence => sentence.split(" ").sort().join(" "));
+}
+console.log(sortSentences())
 
 //check if Two strings are anagram
 function isAnagram(){
@@ -221,3 +234,24 @@ function isAnagram() {
 }
 
 console.log(isAnagram())
+
+//maximum number of words found in sentences
+
+function mostWordsFound(){
+    sentences = [
+    "I love programming",
+    "JavaScript is very easy to learn",
+    "Hello world"
+]
+
+    let maxwords = 0;
+    for (let i=0; i<sentences.length; i++){
+        let words = sentences[i].split(" ")
+
+        if(words.length > maxwords)  maxwords = words.length;
+    }
+    return maxwords
+
+}
+console.log(mostWordsFound())
+

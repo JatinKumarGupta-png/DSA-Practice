@@ -26,3 +26,18 @@ function patternVSafe(){
 }
 
 patternVSafe()
+
+//2 method(alphabetical order mein sort) sentences sorts
+function sortSentences(){
+    let s = [
+    "I love programming",
+    "JavaScript is easy to learn",
+    "Practice makes a man perfect",
+    "Coding is fun",
+    "I am learning data structures and algorithms"
+];
+
+return s.map(
+    sentence => sentence.split(" ").sort().join(" "));
+}
+console.log(sortSentences())
